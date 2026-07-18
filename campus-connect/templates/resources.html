@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#141E30,#243B55);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+width:90%;
+max-width:900px;
+}
+
+h1{
+color:white;
+text-align:center;
+margin-bottom:35px;
+font-size:40px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:18px;
+text-align:center;
+text-decoration:none;
+color:#222;
+font-size:22px;
+font-weight:bold;
+transition:.3s;
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+.card:hover{
+transform:translateY(-8px);
+background:#4f46e5;
+color:white;
+}
+
+.back{
+display:block;
+width:170px;
+margin:35px auto;
+padding:12px;
+background:#16a34a;
+color:white;
+text-align:center;
+text-decoration:none;
+border-radius:10px;
+font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>{{ subject }}</h1>
+
+<div class="grid">
+
+<a class="card" href="/files/{{department}}/{{regulation}}/{{semester}}/{{subject}}/Notes">
+📚 Notes
+</a>
+
+<a class="card" href="/files/{{department}}/{{regulation}}/{{semester}}/{{subject}}/Assignments">
+📝 Assignments
+</a>
+
+<a class="card" href="/files/{{department}}/{{regulation}}/{{semester}}/{{subject}}/Previous Papers">
+📄 Previous Papers
+</a>
+
+<a class="card" href="/files/{{department}}/{{regulation}}/{{semester}}/{{subject}}/Lab Manual">
+🧪 Lab Manual
+</a>
+
+<a class="card" href="/files/{{department}}/{{regulation}}/{{semester}}/{{subject}}/Syllabus">
+📖 Syllabus
+</a>
+
+<a class="card" href="/files/{{department}}/{{regulation}}/{{semester}}/{{subject}}/Videos">
+🎥 Videos
+</a>
+
+</div>
+
+<a href="javascript:history.back()" class="back">⬅ Back</a>
+
+</div>
+
+</body>
+</html>
