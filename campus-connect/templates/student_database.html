@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Database | Campus Connect</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#141E30,#243B55);
+padding:40px 15px;
+min-height:100vh;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+}
+
+.card{
+border:none;
+border-radius:20px;
+padding:35px;
+box-shadow:0 15px 35px rgba(0,0,0,.35);
+background:white;
+}
+
+h2{
+text-align:center;
+color:#0d6efd;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.welcome{
+text-align:center;
+color:#666;
+margin-bottom:30px;
+font-size:18px;
+}
+
+label{
+font-weight:bold;
+margin-top:12px;
+}
+
+.form-control{
+margin-top:5px;
+margin-bottom:15px;
+}
+
+.btn{
+font-weight:bold;
+}
+
+table{
+margin-top:25px;
+}
+
+.bottom-buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+.search-box{
+margin:25px 0;
+}
+
+.search-box input{
+border-radius:10px;
+padding:12px;
+font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h2>👨‍🎓 Student Database</h2>
+
+<p class="welcome">
+
+Welcome,
+<b>{{ username }}</b>
+
+</p>
+
+<form action="/save_student" method="POST">
+
+<label>Student Name</label>
+
+<input
+type="text"
+name="name"
+class="form-control"
+required>
+
+<label>Roll Number</label>
+
+<input
+type="text"
+name="roll"
+class="form-control"
+required>
+
+<label>Department</label>
+
+<select
+name="department"
+class="form-control"
+required>
+
+<option value="">Select Department</option>
+
+<option>CSE</option>
+<option>CSM</option>
+<option>CSD</option>
+<option>CSIT</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>CIVIL</option>
+<option>MECH</option>
+
+</select>
+
+<label>Parent Mobile Number</label>
+
+<input
+type="tel"
+name="parent_mobile"
+class="form-control"
+maxlength="10"
+placeholder="Enter Parent Mobile Number"
+required>
+
+<button
+type="submit"
+class="btn btn-primary w-100">
+
+💾 Save Student
+
+</button>
+
+</form>
+
+<hr>
+
+<h3 class="text-center text-success">
+
+📋 Saved Students
+
+</h3>
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchStudent"
+class="form-control"
+placeholder="🔍 Search by Roll Number or Student Name">
+
+</div>
+
+<table class="table table-bordered table-hover table-striped">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Roll No</th>
+<th>Name</th>
+<th>Department</th>
+<th>Parent Mobile</th>
+<th width="120">Action</th>
+
+</tr>
+
+</thead>
+<tbody>
+
+{% if students %}
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ student["roll"] }}</td>
+
+<td>{{ student["name"] }}</td>
+
+<td>{{ student["department"] }}</td>
+
+<td>{{ student["parent_mobile"] }}</td>
+
+<td>
+
+<a
+href="{{ url_for('edit_student', id=student['id']) }}"
+class="btn btn-warning btn-sm mb-1">
+
+✏ Edit
+
+</a>
+
+<br>
+
+<a
+href="{{ url_for('delete_student', id=student['id']) }}"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Are you sure you want to delete this student?')">
+
+🗑 Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+{% else %}
+
+<tr>
+
+<td colspan="5" class="text-center text-danger fw-bold">
+
+No Students Added Yet
+
+</td>
+
+</tr>
+
+{% endif %}
+
+</tbody>
+
+</table>
+
+<div class="bottom-buttons">
+
+<a href="/faculty_dashboard" class="btn btn-success">
+
+⬅ Back to Dashboard
+
+</a>
+
+<a href="/" class="btn btn-secondary">
+
+🏠 Home
+
+</a>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+const searchInput = document.getElementById("searchStudent");
+
+searchInput.addEventListener("keyup", function(){
+
+let value = this.value.toLowerCase();
+
+let rows = document.querySelectorAll("tbody tr");
+
+rows.forEach(function(row){
+
+let text = row.innerText.toLowerCase();
+
+if(text.indexOf(value) > -1){
+
+row.style.display = "";
+
+}
+else{
+
+row.style.display = "none";
+
+}
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>
