@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Update Attendance | Campus Connect</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#141E30,#243B55);
+min-height:100vh;
+padding:40px 15px;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+}
+
+.card{
+border:none;
+border-radius:20px;
+padding:35px;
+box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+h2{
+text-align:center;
+color:#0d6efd;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.welcome{
+text-align:center;
+margin-bottom:30px;
+font-size:18px;
+color:#666;
+}
+
+label{
+font-weight:bold;
+margin-top:15px;
+}
+
+.form-control,
+.form-select{
+margin-top:6px;
+margin-bottom:15px;
+}
+
+.btn{
+font-weight:bold;
+font-size:17px;
+}
+
+table{
+margin-top:30px;
+}
+
+th{
+text-align:center;
+}
+
+td{
+vertical-align:middle;
+text-align:center;
+}
+
+.bottom-buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h2>📅 Update Attendance</h2>
+
+<p class="welcome">
+
+Welcome,
+<b>{{ username }}</b>
+
+</p>
+
+<form action="/load_students" method="POST">
+
+<label>Department</label>
+
+<select
+name="department"
+class="form-select"
+required>
+
+<option value="">Select Department</option>
+
+<option>CSE</option>
+<option>CSM</option>
+<option>CSD</option>
+<option>CSIT</option>
+<option>ECE</option>
+<option>EEE</option>
+<option>CIVIL</option>
+<option>MECH</option>
+
+</select>
+
+<label>Regulation</label>
+
+<select
+name="regulation"
+class="form-select"
+required>
+
+<option value="">Select Regulation</option>
+
+<option>R22</option>
+<option>R25</option>
+
+</select>
+
+<label>Semester</label>
+
+<select
+name="semester"
+class="form-select"
+required>
+
+<option value="">Select Semester</option>
+
+<option>1-1</option>
+<option>1-2</option>
+<option>2-1</option>
+<option>2-2</option>
+<option>3-1</option>
+<option>3-2</option>
+<option>4-1</option>
+<option>4-2</option>
+
+</select>
+
+<label>Date</label>
+
+<input
+type="date"
+name="date"
+class="form-control"
+required>
+
+<button
+type="submit"
+class="btn btn-primary w-100">
+
+📋 Load Students
+
+</button>
+
+</form>
+{% if students %}
+
+<hr>
+
+<h4 class="text-center text-success">
+
+👨‍🎓 Mark Attendance
+
+</h4>
+
+<form action="/save_attendance" method="POST">
+
+<input
+type="hidden"
+name="department"
+value="{{ department }}">
+
+<input
+type="hidden"
+name="regulation"
+value="{{ regulation }}">
+
+<input
+type="hidden"
+name="semester"
+value="{{ semester }}">
+
+<input
+type="hidden"
+name="date"
+value="{{ date }}">
+
+<table class="table table-bordered table-hover table-striped">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Roll No</th>
+<th>Student Name</th>
+<th>Present</th>
+<th>Absent</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for student in students %}
+
+<tr>
+
+<td>
+
+{{ student["roll"] }}
+
+<input
+type="hidden"
+name="roll"
+value="{{ student['roll'] }}">
+
+</td>
+
+<td>
+
+{{ student["name"] }}
+
+<input
+type="hidden"
+name="name"
+value="{{ student['name'] }}">
+
+</td>
+
+<td>
+
+<input
+type="radio"
+name="status_{{ student['roll'] }}"
+value="Present"
+checked>
+
+</td>
+
+<td>
+
+<input
+type="radio"
+name="status_{{ student['roll'] }}"
+value="Absent">
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<button
+type="submit"
+class="btn btn-success w-100">
+
+💾 Save Attendance
+
+</button>
+
+</form>
+
+{% endif %}
+<div class="bottom-buttons">
+
+<a href="/faculty_dashboard" class="btn btn-primary">
+
+⬅ Back to Dashboard
+
+</a>
+
+<a href="/view_attendance" class="btn btn-success">
+
+📋 View Attendance
+
+</a>
+
+<a href="/" class="btn btn-secondary">
+
+🏠 Home
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
